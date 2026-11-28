@@ -37,6 +37,12 @@
   --faq-border: #E0E0E0;
   --frame: #2B2B2B;       /* phone-style frame around How-to pictures */
   --frame-shadow: rgb(0 27 61 / 0.22);
+  --notice-bg: #FFF4C2;   /* yellow information banner */
+  --notice-text: #3D2E00;
+  --notice-border: #A07A00;
+  --notice-stripe: #A07A00; /* thick stripe down the banner's left side */
+  --notice-icon: #3D2E00;
+  --notice-link: #3D2E00;
 
   --radius: 12px;
   --max: 64rem;           /* widest the page content gets */
@@ -67,6 +73,12 @@
     --faq-border: #2C3D5E;
     --frame: #8A93A6;     /* mid-grey, so it shows on the dark page */
     --frame-shadow: rgb(0 0 0 / 0.5);
+    --notice-bg: #1C2C4A;   /* navy box with a yellow accent (stripe, border, icon, link) */
+    --notice-text: #E8EDF5;
+    --notice-border: #D9A800;
+    --notice-stripe: #F2C200;
+    --notice-icon: #F2C200;
+    --notice-link: #FFE08A;
   }
 }
 
@@ -364,6 +376,46 @@ main { padding-bottom: 3rem; }
   }
 }
 .zoom:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Yellow information banner (e.g. under How-to step 1): "i" icon, then the message */
+.notice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 1.5rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--notice-border);
+  border-left: 6px solid var(--notice-stripe);
+  border-radius: var(--radius);
+  background: var(--notice-bg);
+  color: var(--notice-text);
+}
+.notice svg {
+  flex: none;
+  color: var(--notice-icon);
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.notice { flex-wrap: wrap; }          /* on very narrow screens the text drops below the icon */
+.notice p { margin: 0; flex: 1 1 12rem; }
+.notice a { color: var(--notice-link); font-weight: 600; }
+
+/* Text read out by screen readers but not shown on screen */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
 
 /* Picture viewer (opens when a How-to picture is tapped) */
 .viewer {
