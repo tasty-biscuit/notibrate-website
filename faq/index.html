@@ -51,7 +51,8 @@
   <main>
     <div class="wrap readable faq">
       <h1 id="main" tabindex="-1">Frequently asked questions</h1>
-      <p class="intro">Tap a question to see the answer.</p>
+      <!-- Shows "Tap" on phones and tablets, "Click" on computers with a mouse or trackpad -->
+      <p class="intro"><span class="say-tap">Tap</span><span class="say-click">Click</span> a question to see the answer.</p>
 
       <div class="faq-list">
         <details class="faq-item" id="what-is-notibrate">
@@ -168,9 +169,16 @@
         </details>
       </div>
 
-      <h2 id="contact">Still have a question?</h2>
-      <p>Email <a href="mailto:feedback@notibrate.com">feedback@notibrate.com</a>, or use
-        <strong>Settings › Contact / Feedback</strong> in the app.</p>
+      <!-- HELP BOX: soft blue box with a "?" icon (same as the end of the How-to page).
+           Edit the heading and the text below. -->
+      <div class="help-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.4-2.8 4"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg>
+        <div>
+          <h2 id="contact">Still have a question?</h2>
+          <p>Email <a href="mailto:feedback@notibrate.com">feedback@notibrate.com</a>, or use
+            <strong>Settings › Contact / Feedback</strong> in the app.</p>
+        </div>
+      </div>
     </div>
   </main>
 

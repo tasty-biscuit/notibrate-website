@@ -35,6 +35,7 @@
   --faq-row: #F0F0F0;     /* FAQ question rows */
   --faq-row-hover: #E6E6E6;
   --faq-border: #E0E0E0;
+  --faq-answer: #FFFFFF;  /* FAQ answers (a different shade from the question rows) */
   --frame: #2B2B2B;       /* phone-style frame around How-to pictures */
   --frame-shadow: rgb(0 27 61 / 0.22);
   --notice-bg: #FFF4C2;   /* yellow information banner */
@@ -71,6 +72,7 @@
     --faq-row: #1A2740;
     --faq-row-hover: #22314F;
     --faq-border: #2C3D5E;
+    --faq-answer: #0A1322;  /* darker than the page, so answers stand apart from the navy rows */
     --frame: #8A93A6;     /* mid-grey, so it shows on the dark page */
     --frame-shadow: rgb(0 0 0 / 0.5);
     --notice-bg: #1C2C4A;   /* navy box with a yellow accent (stripe, border, icon, link) */
@@ -626,7 +628,7 @@ main { padding-bottom: 3rem; }
 }
 
 .faq-item {
-  background: var(--faq-row);
+  background: var(--faq-answer);   /* the answer's shade; the question row has its own below */
   border: 1px solid var(--faq-border);
   border-radius: var(--radius);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
@@ -642,6 +644,7 @@ main { padding-bottom: 3rem; }
   min-height: 4rem;
   padding: 1rem 1.25rem;
   border-radius: var(--radius);
+  background: var(--faq-row);
   cursor: pointer;
   font-size: 1.1rem;
 }
@@ -649,7 +652,11 @@ main { padding-bottom: 3rem; }
 @media (hover: hover) {
   .faq-item summary:hover { background: var(--faq-row-hover); }
 }
-.faq-item[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.faq-item[open] summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom: 1px solid var(--faq-border);   /* line between question and answer */
+}
 
 /* The + sign; its upright line turns flat to make a − when the answer is open */
 .faq-icon {
@@ -668,7 +675,7 @@ main { padding-bottom: 3rem; }
 
 /* The answer */
 .faq-item > :not(summary) { margin-left: 1.25rem; margin-right: 1.25rem; }
-.faq-item > summary + * { margin-top: 0.25rem; }
+.faq-item > summary + * { margin-top: 1rem; }
 .faq-item > :last-child { margin-bottom: 1.25rem; }
 
 /* Gentle open/close movement, only for people who haven't asked for less motion */
