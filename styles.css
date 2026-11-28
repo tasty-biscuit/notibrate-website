@@ -404,6 +404,33 @@ main { padding-bottom: 3rem; }
 .notice p { margin: 0; flex: 1 1 12rem; }
 .notice a { color: var(--notice-link); font-weight: 600; }
 
+/* Soft blue help box with a "?" icon (end of the How-to page) */
+.help-box {
+  display: flex;
+  flex-wrap: wrap;              /* on very narrow screens the text drops below the icon */
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin: 2.5rem 0 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-text);
+}
+.help-box svg {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.help-box > div { flex: 1 1 12rem; }
+.help-box h2 { margin: 0 0 0.3rem; font-size: 1.15rem; color: var(--card-text); }
+.help-box p { margin: 0; }
+.help-box a { color: var(--card-text); }
+
 /* Text read out by screen readers but not shown on screen */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
@@ -696,7 +723,7 @@ main { padding-bottom: 3rem; }
 
 @media (forced-colors: active) {
   .site-nav a[aria-current="page"] { outline: 2px solid CanvasText; }
-  .card { border: 1px solid CanvasText; }
+  .card, .help-box { border: 1px solid CanvasText; }
   .faq-item { border-color: CanvasText; }
   .viewer { border: 2px solid CanvasText; }
   .viewer-arrow { border-color: ButtonText; }
