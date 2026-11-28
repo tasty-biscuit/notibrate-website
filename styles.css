@@ -35,6 +35,8 @@
   --faq-row: #F0F0F0;     /* FAQ question rows */
   --faq-row-hover: #E6E6E6;
   --faq-border: #E0E0E0;
+  --frame: #2B2B2B;       /* phone-style frame around How-to pictures */
+  --frame-shadow: rgb(0 27 61 / 0.22);
 
   --radius: 12px;
   --max: 64rem;           /* widest the page content gets */
@@ -63,6 +65,8 @@
     --faq-row: #1A2740;
     --faq-row-hover: #22314F;
     --faq-border: #2C3D5E;
+    --frame: #8A93A6;     /* mid-grey, so it shows on the dark page */
+    --frame-shadow: rgb(0 0 0 / 0.5);
   }
 }
 
@@ -329,6 +333,36 @@ main { padding-bottom: 3rem; }
 }
 .shots figcaption { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.35; }
 .zoom { display: block; border-radius: 13.5% / 6%; cursor: zoom-in; }
+
+/* Phone-style frame on the How-to pictures: a dark border like a phone's edge plus a soft
+   shadow, so pale screenshots stand out from the page (mid-grey in dark mode). */
+.shots img {
+  box-sizing: border-box;
+  border: 3px solid var(--frame);
+  box-shadow: 0 4px 12px var(--frame-shadow);
+}
+/* the larger copy in the picture viewer gets the same frame, a little thicker */
+.viewer img {
+  box-sizing: border-box;
+  border: 5px solid var(--frame);
+  box-shadow: 0 6px 18px var(--frame-shadow);
+}
+/* Hovering the mouse over a picture is a hint that it can be clicked: the frame turns blue
+   and the shadow grows (for everyone), and the picture lifts slightly (only for people who
+   haven't asked their device to reduce motion). */
+@media (hover: hover) {
+  .shots .zoom:hover img {
+    border-color: var(--link);
+    box-shadow: 0 10px 20px var(--frame-shadow);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shots img { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out; }
+  .shots .zoom:hover img {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px var(--frame-shadow);
+  }
+}
 .zoom:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* Picture viewer (opens when a How-to picture is tapped) */
@@ -341,7 +375,13 @@ main { padding-bottom: 3rem; }
   max-width: calc(100vw - 2rem);
   max-height: calc(100dvh - 2rem);
 }
-.viewer:modal { overscroll-behavior: contain; }
+.viewer:modal {
+  overscroll-behavior: contain;
+  /* pinned near the top of the screen (not centred), so the picture and its arrows stay
+     in the same place however many lines the label below it takes */
+  margin-top: max(1rem, 3vh);
+  margin-bottom: auto;
+}
 /* The page behind the viewer: darkened and blurred so the picture stands out */
 .viewer::backdrop {
   background: rgb(0 0 0 / 0.75);
