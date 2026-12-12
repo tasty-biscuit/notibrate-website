@@ -28,16 +28,23 @@
         Notibrate
       </a>
       <nav class="site-nav" aria-label="Main">
-        <ul>
+        <!-- MENU: on narrow screens the links hide behind this button (see menu.js) -->
+        <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          Menu
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="/">Home</a></li>
           <li><a href="/how-to/" aria-current="page">How to use</a></li>
           <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/download/">Download</a></li>
           <li><a href="/versions/">Version history</a></li>
           <li><a href="/privacy/">Privacy policy</a></li>
         </ul>
       </nav>
     </div>
   </header>
+  <script src="/menu.js"></script>
 
   <!-- ===== PAGE CONTENT – edit the text below =====
        Each step is one <li> below, with its text first and then its pictures.
@@ -438,6 +445,7 @@
         <ul class="footer-links">
           <li><a href="/how-to/">How to use</a></li>
           <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/download/">Download</a></li>
           <li><a href="/versions/">Version history</a></li>
           <li><a href="/privacy/">Privacy policy</a></li>
         </ul>

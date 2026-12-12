@@ -194,15 +194,71 @@ a:hover { color: var(--link-hover); }
   flex-shrink: 0;
 }
 
-.site-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.25rem;
+/* MENU: a row of links when everything fits on one line ("is-wide", set by menu.js),
+   otherwise a "Menu" button that opens the links as a list below it. */
+.site-header.is-wide .wrap { flex-wrap: nowrap; }   /* row layout: one line, so it can be measured */
+.site-header.is-wide .wrap > * { flex-shrink: 0; white-space: nowrap; }
+.site-header .brand { min-width: 0; overflow-wrap: anywhere; }  /* huge text on tiny screens: no sideways scrolling */
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--heading);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  anchor-name: --menu-button;
+}
+.menu-button svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.menu-button:hover,
+.site-nav:has(.site-menu:popover-open) .menu-button { background: var(--card); color: var(--card-text); }
+
+.site-menu {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.site-nav li + li { margin-top: 0; }
+.site-menu li + li { margin-top: 0; }
+
+/* The list when it opens from the Menu button */
+.site-menu[popover] {
+  position: fixed;
+  inset: auto;
+  top: 4.75rem;                          /* used by browsers that can't attach it to the button */
+  top: anchor(--menu-button bottom);
+  right: 1rem;
+  width: min(80dvw, 17rem);
+  max-height: calc(100dvh - 6rem);       /* menu.js fine-tunes this so it never runs off the screen */
+  overflow: auto;                        /* scrolls inside if the links don't all fit */
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+  white-space: normal;
+}
+.site-menu[popover]:not(:popover-open) { display: none; }
+.site-menu[popover]:popover-open { display: grid; gap: 0.15rem; }
+.site-menu[popover] a { padding: 0.7rem 0.9rem; }
+
+/* The row of links when everything fits */
+.site-header.is-wide .menu-button { display: none; }
+.site-header.is-wide .site-menu { display: flex; gap: 0.25rem; }
+
 .site-nav a {
   display: block;
   padding: 0.45rem 0.7rem;
@@ -264,6 +320,24 @@ main { padding-bottom: 3rem; }
   gap: 1rem;
   margin-top: 1.5rem;
 }
+
+/* Download page: one large, clear "Download Now" button near the top of the page */
+.download-cta { margin: 2rem 0 2.5rem; }
+.button-large {
+  display: inline-block;
+  min-width: min(16rem, 100%);  /* a big target for fingers, never wider than the screen */
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  text-align: center;
+}
+/* Placeholder look until the Google Play link exists: a dashed outline, not clickable */
+.button-placeholder {
+  border: 2px dashed var(--placeholder);
+  border-radius: 10px;
+  color: var(--placeholder);
+  font-weight: 700;
+}
+.download-note { margin: 0.6rem 0 0; color: var(--muted); }
 
 /* GOOGLE PLAY BADGE PLACEHOLDER */
 .badge-placeholder {
