@@ -9,8 +9,28 @@
   <meta name="color-scheme" content="light dark">
   <title>How to use Notibrate</title>
   <meta name="description" content="A step-by-step guide to setting up Notibrate's vibration patterns on your Android phone.">
+  <!-- LINK PREVIEW: the title, text and picture shown when this page is shared on WhatsApp,
+       Facebook and so on. If you change the page's title or description above, change them here too. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Notibrate">
+  <meta property="og:url" content="https://notibrate.com/how-to/">
+  <meta property="og:title" content="How to use Notibrate">
+  <meta property="og:description" content="A step-by-step guide to setting up Notibrate's vibration patterns on your Android phone.">
+  <meta property="og:image" content="https://notibrate.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A phone showing Notibrate's home screen, next to the words: Know which app is notifying you, without looking">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- SITE ICONS: older browsers, then modern browsers, then iPhone home screens -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <!-- FASTER PAGES: when someone is about to click a link to another page on this site, the browser
+       fetches it early. It isn't opened, so it doesn't add to the visit count. -->
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/images/*" } }] }, "eagerness": "moderate" }] }
+  </script>
   <!-- VISIT COUNTER (GoatCounter): counts visits anonymously, with no cookies.
        "notibrate" is the code chosen when signing up at goatcounter.com.
        To turn the counter off, delete this <script> line on every page. -->
@@ -62,7 +82,7 @@
                - alt="..."  = the description read out by screen readers
              The pictures are in images/how-to/ in several sizes, so they stay sharp.
              If a picture changes, ask Claude to make the sizes again. -->
-        <li class="step-wide">
+        <li>
           <div>
             <h2>Give Notibrate notification access</h2>
             <p>When you first open Notibrate, it asks for Android's <strong>notification access</strong>.
@@ -133,7 +153,7 @@
         <!-- STEP 2 (text on top, then a row of pictures; pictures 2.3a+2.3b and 2.4a+2.4b are grouped as pairs)
              Each picture: figcaption = the short label everyone sees, alt="..." = the description
              read out by screen readers. If a picture changes, ask Claude to make the sizes again. -->
-        <li class="step-wide">
+        <li>
           <div>
             <h2>Choose an app and vibration pattern</h2>
             <p>Pick an app from the list of apps on your phone, then choose the vibration pattern you'd
@@ -230,7 +250,7 @@
         <!-- STEP 3 (text on top, then the example pictures)
              The pictures are an example only: these screens are part of Android and differ between
              phones. figcaption = the short label everyone sees, alt="..." = the screen-reader description. -->
-        <li class="step-wide">
+        <li>
           <div>
             <h2>Turn off the app's own notification vibration/sound</h2>
             <p>So you don't feel a double buzz, switch off the vibration in the app's notification
@@ -277,7 +297,7 @@
 
         <!-- STEP 4 (text on top, then a row of pictures)
              figcaption = the short label everyone sees, alt="..." = the screen-reader description. -->
-        <li class="step-wide">
+        <li>
           <div>
             <h2>See which apps have a vibration pattern</h2>
             <p>To check which apps you've already given a pattern to, or to remind yourself what an app's pattern
@@ -361,7 +381,7 @@
        it uses each picture's own label and description. -->
   <dialog id="viewer" class="viewer" closedby="any" aria-labelledby="viewer-title">
     <div class="viewer-stage">
-      <img id="viewer-img" alt="">
+      <div class="viewer-scroll"><img id="viewer-img" alt=""></div>
       <button type="button" class="viewer-arrow viewer-prev" aria-label="Previous picture">
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
@@ -381,6 +401,7 @@
     (function () {
       var viewer = document.getElementById("viewer");
       var big = document.getElementById("viewer-img");
+      var scroller = viewer.querySelector(".viewer-scroll"); // scrolls when a phone is held sideways
       var title = document.getElementById("viewer-title");
       var count = document.getElementById("viewer-count");
       var prev = viewer.querySelector(".viewer-prev");
@@ -394,12 +415,14 @@
         var small = link.querySelector("img");
         at = index;
         big.srcset = small.srcset;
-        big.sizes = "min(36vh, 88vw - 1rem)"; // matches the viewer picture's width in styles.css
+        // matches the viewer picture's two widths in styles.css (phone held sideways, then normal)
+        big.sizes = "((max-height: 30rem) and (orientation: landscape)) min(20rem, 50vw), min(36vh, 88vw - 1rem)";
         big.src = link.href;
         big.alt = small.alt;
         big.setAttribute("width", small.getAttribute("width"));
         big.setAttribute("height", small.getAttribute("height"));
         title.innerHTML = link.closest("figure").querySelector("figcaption").innerHTML;
+        scroller.scrollTop = 0; // always start at the top of the picture
         count.textContent = "Picture " + (index + 1) + " of " + set.length;
         count.hidden = prev.hidden = next.hidden = set.length < 2;
         // at the first or last picture, the arrow that would leave the step is switched off;
@@ -425,6 +448,11 @@
       viewer.addEventListener("keydown", function (event) {
         if (event.key === "ArrowLeft" && at > 0) { show(at - 1); event.preventDefault(); }
         if (event.key === "ArrowRight" && at < set.length - 1) { show(at + 1); event.preventDefault(); }
+        // up and down scroll the picture, when it's taller than the screen
+        if ((event.key === "ArrowUp" || event.key === "ArrowDown") && scroller.scrollHeight > scroller.clientHeight) {
+          scroller.scrollTop += event.key === "ArrowDown" ? 60 : -60;
+          event.preventDefault();
+        }
       });
       // Close when tapping outside the picture, in browsers without closedby="any"
       if (!("closedBy" in HTMLDialogElement.prototype)) {

@@ -1,0 +1,5 @@
+# Search engines may visit every page. The sitemap lists them.
+User-agent: *
+Allow: /
+
+Sitemap: https://notibrate.com/sitemap.xml

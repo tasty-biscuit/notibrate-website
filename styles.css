@@ -195,13 +195,15 @@ a:hover { color: var(--link-hover); }
 }
 
 /* MENU: a row of links when everything fits on one line ("is-wide", set by menu.js),
-   otherwise a "Menu" button that opens the links as a list below it. */
+   otherwise a "Menu" button that opens the links as a list below it.
+   Older browsers that can't do pop-ups (before about 2023-24) never see the button:
+   they get the plain links, wrapping onto extra lines if needed. */
 .site-header.is-wide .wrap { flex-wrap: nowrap; }   /* row layout: one line, so it can be measured */
 .site-header.is-wide .wrap > * { flex-shrink: 0; white-space: nowrap; }
 .site-header .brand { min-width: 0; overflow-wrap: anywhere; }  /* huge text on tiny screens: no sideways scrolling */
 
 .menu-button {
-  display: inline-flex;
+  display: none;               /* switched on below, only where pop-ups work */
   align-items: center;
   gap: 0.45rem;
   padding: 0.55rem 0.9rem;
@@ -222,42 +224,48 @@ a:hover { color: var(--link-hover); }
   stroke-width: 2.2;
   stroke-linecap: round;
 }
-.menu-button:hover,
-.site-nav:has(.site-menu:popover-open) .menu-button { background: var(--card); color: var(--card-text); }
+.menu-button:hover { background: var(--card); color: var(--card-text); }
 
 .site-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .site-menu li + li { margin-top: 0; }
 
-/* The list when it opens from the Menu button */
-.site-menu[popover] {
-  position: fixed;
-  inset: auto;
-  top: 4.75rem;                          /* used by browsers that can't attach it to the button */
-  top: anchor(--menu-button bottom);
-  right: 1rem;
-  width: min(80dvw, 17rem);
-  max-height: calc(100dvh - 6rem);       /* menu.js fine-tunes this so it never runs off the screen */
-  overflow: auto;                        /* scrolls inside if the links don't all fit */
-  margin: 0.5rem 0 0;
-  padding: 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--text);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
-  white-space: normal;
+/* The Menu button, and the list it opens */
+@supports selector(:popover-open) {
+  .menu-button { display: inline-flex; }
+  .site-nav:has(.site-menu:popover-open) .menu-button { background: var(--card); color: var(--card-text); }
+  .site-menu[popover] {
+    position: fixed;
+    inset: auto;
+    top: 4.75rem;                          /* used by browsers that can't attach it to the button */
+    top: anchor(--menu-button bottom);
+    right: 1rem;
+    width: min(80dvw, 17rem);
+    max-height: calc(100dvh - 6rem);       /* menu.js fine-tunes this so it never runs off the screen */
+    overflow: auto;                        /* scrolls inside if the links don't all fit */
+    margin: 0.5rem 0 0;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+    white-space: normal;
+  }
+  .site-menu[popover]:not(:popover-open) { display: none; }
+  .site-menu[popover]:popover-open { display: grid; gap: 0.15rem; }
+  .site-menu[popover] a { padding: 0.7rem 0.9rem; }
 }
-.site-menu[popover]:not(:popover-open) { display: none; }
-.site-menu[popover]:popover-open { display: grid; gap: 0.15rem; }
-.site-menu[popover] a { padding: 0.7rem 0.9rem; }
 
 /* The row of links when everything fits */
 .site-header.is-wide .menu-button { display: none; }
-.site-header.is-wide .site-menu { display: flex; gap: 0.25rem; }
+.site-header.is-wide .site-menu { flex-wrap: nowrap; }
 
 .site-nav a {
   display: block;
@@ -355,28 +363,8 @@ main { padding-bottom: 3rem; }
 }
 .play-badge { height: 3.5rem; width: auto; }
 
-/* ---------- Screenshots ---------- */
+/* ---------- How-to pictures ---------- */
 
-.screenshot {
-  margin: 0 auto;
-  max-width: 17rem;
-  width: 100%;
-}
-.screenshot img {
-  display: block;
-  width: 100%;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-}
-.screenshot figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.95rem;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* How-to: a row of pictures that walk through one step (2 across on phones, 4 on wider screens) */
-.steps > li.step-wide { grid-template-columns: 1fr; }
 .shots-hint { color: var(--muted); }
 /* "Tap" for touch screens, "Click" when the main pointer is a mouse or trackpad.
    Hidden words are hidden from screen readers too, so only one is ever read out. */
@@ -386,6 +374,7 @@ main { padding-bottom: 3rem; }
   .say-click { display: inline; }
 }
 .shots {
+  container-type: inline-size;   /* lets the pairs below check how much room there is */
   display: grid;
   /* small pictures, 7.5rem wide: as many fit on a line as there's room for.
      If this width changes, change sizes="..." on the How-to pictures too. */
@@ -398,7 +387,6 @@ main { padding-bottom: 3rem; }
 .shots li + li { margin-top: 0; }
 /* Two pictures that belong together (e.g. 3a and 3b): they take two places side by side,
    sit closer together and share a soft background so they read as one item */
-.shots { container-type: inline-size; }
 .shots .shot-pair {
   grid-column: 1 / -1;   /* very narrow screens or big text: the pair gets its own line */
   display: grid;
@@ -413,28 +401,18 @@ main { padding-bottom: 3rem; }
   .shots .shot-pair { grid-column: span 2; }
 }
 .shots figure { margin: 0; }
+/* Phone-style frame: a dark border like a phone's edge plus a soft shadow, so pale
+   screenshots stand out from the page (mid-grey in dark mode). */
 .shots img {
   display: block;
   width: 100%;
-  height: auto;
+  border: 3px solid var(--frame);
   border-radius: 13.5% / 6%;   /* follows the phone's rounded corners */
+  box-shadow: 0 4px 12px var(--frame-shadow);
 }
 .shots figcaption { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.35; }
 .zoom { display: block; border-radius: 13.5% / 6%; cursor: zoom-in; }
 
-/* Phone-style frame on the How-to pictures: a dark border like a phone's edge plus a soft
-   shadow, so pale screenshots stand out from the page (mid-grey in dark mode). */
-.shots img {
-  box-sizing: border-box;
-  border: 3px solid var(--frame);
-  box-shadow: 0 4px 12px var(--frame-shadow);
-}
-/* the larger copy in the picture viewer gets the same frame, a little thicker */
-.viewer img {
-  box-sizing: border-box;
-  border: 5px solid var(--frame);
-  box-shadow: 0 6px 18px var(--frame-shadow);
-}
 /* Hovering the mouse over a picture is a hint that it can be clicked: the frame turns blue
    and the shadow grows (for everyone), and the picture lifts slightly (only for people who
    haven't asked their device to reduce motion). */
@@ -446,16 +424,13 @@ main { padding-bottom: 3rem; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .shots img { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out; }
-  .shots .zoom:hover img {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px var(--frame-shadow);
-  }
+  .shots .zoom:hover img { transform: translateY(-4px); }
 }
-.zoom:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* Yellow information banner (e.g. under How-to step 1): "i" icon, then the message */
 .notice {
   display: flex;
+  flex-wrap: wrap;              /* on very narrow screens the text drops below the icon */
   gap: 0.75rem;
   align-items: flex-start;
   margin: 1.5rem 0 0;
@@ -476,11 +451,10 @@ main { padding-bottom: 3rem; }
   stroke-width: 2;
   stroke-linecap: round;
 }
-.notice { flex-wrap: wrap; }          /* on very narrow screens the text drops below the icon */
 .notice p { margin: 0; flex: 1 1 12rem; }
 .notice a { color: var(--notice-link); font-weight: 600; }
 
-/* Soft blue help box with a "?" icon (end of the How-to page) */
+/* Soft blue help box with a "?" icon (end of the How-to and FAQ pages) */
 .help-box {
   display: flex;
   flex-wrap: wrap;              /* on very narrow screens the text drops below the icon */
@@ -522,12 +496,12 @@ main { padding-bottom: 3rem; }
 
 /* Picture viewer (opens when a How-to picture is tapped) */
 .viewer {
-  padding: 1rem;
+  padding: 1rem min(1.75rem, 6vw);   /* room at the sides for half of each arrow */
   border: 0;
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100vw - 1rem);
   max-height: calc(100dvh - 2rem);
 }
 .viewer:modal {
@@ -551,9 +525,9 @@ main { padding-bottom: 3rem; }
 .viewer img {
   display: block;
   width: min(36vh, 88vw - 1rem);  /* if this changes, change "sizes" in the How-to page's script too */
-  height: auto;
-  margin: 0 auto;
+  border: 5px solid var(--frame);   /* same frame as the small pictures, a little thicker */
   border-radius: 13.5% / 6%;
+  box-shadow: 0 6px 18px var(--frame-shadow);
 }
 .viewer-bar {
   display: flex;
@@ -570,7 +544,6 @@ main { padding-bottom: 3rem; }
 .viewer-title { font-size: 1rem; font-weight: 400; margin: 0; color: var(--text); }
 
 /* Previous / next arrows, half over the picture's left and right edges */
-.viewer { padding-inline: min(1.75rem, 6vw); max-width: calc(100vw - 1rem); }
 .viewer-stage { position: relative; width: fit-content; margin: 0 auto; }
 .viewer-arrow {
   position: absolute;
@@ -598,7 +571,25 @@ main { padding-bottom: 3rem; }
 }
 .viewer form { margin: 0; }
 
-/* Home page phone picture (square, see-through background) */
+/* A phone held sideways: there's no height to spare, so the picture is made as wide as is
+   useful and scrolls up and down inside the viewer. The arrows stay put, and the label
+   and Close button move to the side so they're always in view. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .viewer:modal { margin-top: 0.5rem; }
+  .viewer[open] {
+    display: flex;
+    align-items: safe center;      /* "safe": huge text can still be scrolled to, never cut off */
+    gap: 2.25rem;                 /* leaves room for the right-hand arrow */
+    padding-block: 0.75rem;
+    max-height: calc(100dvh - 1rem);
+  }
+  .viewer-stage { flex: none; }
+  .viewer-scroll { max-height: calc(100dvh - 2.5rem); overflow: auto; overscroll-behavior: contain; }
+  .viewer img { width: min(20rem, 50vw); box-shadow: none; }  /* also in the How-to page's "sizes" */
+  .viewer-bar { flex: 0 1 12rem; min-width: 0; margin: 0; }
+}
+
+/* Home page phone picture (see-through background) */
 .hero-image {
   margin: 0 auto;
   max-width: 26rem;
@@ -608,25 +599,9 @@ main { padding-bottom: 3rem; }
 .hero-image img {
   display: block;
   width: 100%;
-  height: auto;
   /* soft shadow that follows the phone's outline, so its silver edge stands out on a white page */
   filter: drop-shadow(0 12px 24px rgb(0 27 61 / 0.18));
 }
-
-/* SCREENSHOT PLACEHOLDER – a phone-shaped dashed box ("square" for the Home picture) */
-.shot-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 9 / 19;
-  width: 100%;
-  border: 2px dashed var(--placeholder);
-  border-radius: 18px;
-  color: var(--placeholder);
-  font-weight: 600;
-  text-align: center;
-  padding: 1rem;
-}
-.shot-placeholder.square { aspect-ratio: 1; }
 
 /* ---------- Soft blue cards ---------- */
 
@@ -650,7 +625,6 @@ main { padding-bottom: 3rem; }
 .card-wide h3,
 .card-wide p { display: inline; margin: 0; }
 .card-wide h3 { font-size: inherit; }
-.card h2,
 .card h3 { color: var(--card-text); margin-top: 0; }
 .card a { color: var(--card-text); }
 
@@ -671,9 +645,6 @@ main { padding-bottom: 3rem; }
   border-top: 1px solid var(--line);
 }
 .steps > li + li { margin-top: 0; }
-@media (min-width: 48rem) {
-  .steps > li { grid-template-columns: 1.4fr 1fr; }
-}
 .steps h2 { margin-top: 0; }
 .steps h2::before {
   content: counter(step);

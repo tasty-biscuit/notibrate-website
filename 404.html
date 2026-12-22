@@ -8,8 +8,16 @@
   <!-- The site follows the visitor's light or dark setting -->
   <meta name="color-scheme" content="light dark">
   <title>Page not found – Notibrate</title>
+  <!-- SITE ICONS: older browsers, then modern browsers, then iPhone home screens -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <!-- FASTER PAGES: when someone is about to click a link to another page on this site, the browser
+       fetches it early. It isn't opened, so it doesn't add to the visit count. -->
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/images/*" } }] }, "eagerness": "moderate" }] }
+  </script>
   <!-- VISIT COUNTER (GoatCounter): counts visits anonymously, with no cookies.
        "notibrate" is the code chosen when signing up at goatcounter.com.
        To turn the counter off, delete this <script> line on every page. -->

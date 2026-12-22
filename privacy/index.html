@@ -9,8 +9,28 @@
   <meta name="color-scheme" content="light dark">
   <title>Privacy policy – Notibrate</title>
   <meta name="description" content="Notibrate's privacy policy: Notibrate doesn't collect, store or share any personal information.">
+  <!-- LINK PREVIEW: the title, text and picture shown when this page is shared on WhatsApp,
+       Facebook and so on. If you change the page's title or description above, change them here too. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Notibrate">
+  <meta property="og:url" content="https://notibrate.com/privacy/">
+  <meta property="og:title" content="Privacy policy – Notibrate">
+  <meta property="og:description" content="Notibrate's privacy policy: Notibrate doesn't collect, store or share any personal information.">
+  <meta property="og:image" content="https://notibrate.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A phone showing Notibrate's home screen, next to the words: Know which app is notifying you, without looking">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- SITE ICONS: older browsers, then modern browsers, then iPhone home screens -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <!-- FASTER PAGES: when someone is about to click a link to another page on this site, the browser
+       fetches it early. It isn't opened, so it doesn't add to the visit count. -->
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/images/*" } }] }, "eagerness": "moderate" }] }
+  </script>
   <!-- VISIT COUNTER (GoatCounter): counts visits anonymously, with no cookies.
        "notibrate" is the code chosen when signing up at goatcounter.com.
        To turn the counter off, delete this <script> line on every page. -->

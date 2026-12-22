@@ -9,8 +9,28 @@
   <meta name="color-scheme" content="light dark">
   <title>FAQ – Notibrate</title>
   <meta name="description" content="Answers to common questions about Notibrate, the Android app that gives each app its own vibration pattern.">
+  <!-- LINK PREVIEW: the title, text and picture shown when this page is shared on WhatsApp,
+       Facebook and so on. If you change the page's title or description above, change them here too. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Notibrate">
+  <meta property="og:url" content="https://notibrate.com/faq/">
+  <meta property="og:title" content="FAQ – Notibrate">
+  <meta property="og:description" content="Answers to common questions about Notibrate, the Android app that gives each app its own vibration pattern.">
+  <meta property="og:image" content="https://notibrate.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A phone showing Notibrate's home screen, next to the words: Know which app is notifying you, without looking">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- SITE ICONS: older browsers, then modern browsers, then iPhone home screens -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <!-- FASTER PAGES: when someone is about to click a link to another page on this site, the browser
+       fetches it early. It isn't opened, so it doesn't add to the visit count. -->
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/images/*" } }] }, "eagerness": "moderate" }] }
+  </script>
   <!-- VISIT COUNTER (GoatCounter): counts visits anonymously, with no cookies.
        "notibrate" is the code chosen when signing up at goatcounter.com.
        To turn the counter off, delete this <script> line on every page. -->
@@ -56,7 +76,7 @@
        you want it, change the id="..." (short, no spaces) and the text.
        Leave the <svg ...> line alone: it draws the + / - sign. -->
   <main>
-    <div class="wrap readable faq">
+    <div class="wrap readable">
       <h1 id="main" tabindex="-1">Frequently asked questions</h1>
       <!-- Shows "Tap" on phones and tablets, "Click" on computers with a mouse or trackpad -->
       <p class="intro"><span class="say-tap">Tap</span><span class="say-click">Click</span> a question to see the answer.</p>
@@ -132,7 +152,8 @@
           <summary><span>Why do I only feel one pattern when several messages arrive at once?</span>
             <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><line class="faq-icon-v" x1="12" y1="4" x2="12" y2="20"/></svg></summary>
           <p>When several notifications arrive from the same app together, Notibrate plays that app's pattern once, so the patterns don't clash. If notifications from different apps
-            arrive together, Notibrate plays them one after the other, with a short pause in between. <p>With <strong>Cooldown</strong> on (Settings), Notibrate vibrates at most once every 3 seconds for each app, which can help you manage times of high intensity e.g. an active group chat.</p></p>
+            arrive together, Notibrate plays them one after the other, with a short pause in between.</p>
+            <p>With <strong>Cooldown</strong> on (Settings), Notibrate vibrates at most once every 3 seconds for each app, which can help you manage times of high intensity e.g. an active group chat.</p>
         </details>
 
         <details class="faq-item" id="read-messages">
